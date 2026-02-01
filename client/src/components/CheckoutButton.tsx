@@ -19,28 +19,33 @@ export function CheckoutButton({
   const createLead = useCreateLead();
   const CHECKOUT_URL = "https://pay.hotmart.com/R103969226T";
 
-  const handleCheckout = async () => {
-    // 1. Track the "initiate_checkout" event
-    try {
-      // Optional: Track backend lead
-      createLead.mutate({ source: 'checkout_button_click' });
-      
-      // GTM Event
-      if (window.dataLayer) {
-        window.dataLayer.push({
-          'event': 'initiate_checkout',
-          'ecommerce': {
-            'currency': 'GBP',
-            'value': 7.99
-          }
-        });
-      }
-    } catch (e) {
-      console.error(e);
+  const handleCheckout = (e: React.MouseEvent) => {
+    e.preventDefault();
+
+    // 1. Fire Lead from Code
+    // 2. Prepare GTM for IC (Ecommerce data)
+    if (window.dataLayer) {
+      window.dataLayer.push({
+        'event': 'lead',
+        'ecommerce': {
+          'currency': 'GBP',
+          'value': 7.99,
+          'items': [{
+            'item_name': 'DailyFlow Habit Tracker',
+            'price': 7.99,
+            'quantity': 1
+          }]
+        }
+      });
     }
 
-    // 2. Redirect
-    window.open(CHECKOUT_URL, '_blank');
+    // Optional: Track backend lead
+    createLead.mutate({ source: 'checkout_button_click' });
+
+    // 3. Handle Redirect Delay (250ms mandatory)
+    setTimeout(() => {
+      window.location.href = CHECKOUT_URL;
+    }, 250);
   };
 
   return (
