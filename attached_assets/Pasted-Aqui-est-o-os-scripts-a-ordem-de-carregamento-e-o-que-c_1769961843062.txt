@@ -1,0 +1,39 @@
+Aqui estão os scripts, a ordem de carregamento e o que cada um faz:
+
+A ordem de execução aqui é determinada pela estratégia de carregamento (strategy e async).
+
+GTM DataLayer Initialization
+
+O que é: Um script da next/script com strategy="beforeInteractive".
+Onde está: src/app/layout.tsx, dentro do <head>.
+Ordem: É o primeiro script a ser executado. A estratégia beforeInteractive garante que ele rode antes de a página se tornar interativa, inicializando o dataLayer para que outros scripts possam enviar eventos para o GTM.
+Função: Cria o window.dataLayer e envia um evento inicial de custom_page_view.
+Wistia Player (player.js)
+
+O que é: Um script de player de vídeo com o atributo async.
+Onde está: src/app/layout.tsx, dentro do <head>.
+Ordem: Carrega de forma assíncrona, em paralelo com o restante da página, para não bloquear a renderização.
+Função: É a biblioteca principal do Wistia, necessária para exibir o player de vídeo na sua página.
+Wistia Embed (b2artvvu6f.js)
+
+O que é: Um script de embed de vídeo com o atributo async.
+Onde está: src/app/layout.tsx, dentro do <head>.
+Ordem: Também carrega de forma assíncrona.
+Função: Contém as configurações específicas para o seu vídeo com o ID b2artvvu6f. Ele trabalha junto com o player.js para renderizar o vídeo corretamente.
+GTM Main Script (Container)
+
+O que é: O script principal do Google Tag Manager, com strategy="afterInteractive".
+Onde está: src/app/layout.tsx, dentro do <head>.
+Ordem: É o último dos scripts do <head> a ser executado. A estratégia afterInteractive faz com que ele só carregue depois que a página estiver totalmente interativa, garantindo que não atrase a experiência do usuário.
+Função: Carrega seu contêiner do GTM (GTM-5NVVFPL5), que contém todas as suas tags, acionadores e variáveis.
+GTM noscript Fallback
+O que é: Uma tag <iframe> dentro de uma tag <noscript>.
+Onde está: src/app/layout.tsx, logo após a abertura do <body>.
+Ordem: Só é renderizada se o navegador do usuário estiver com o JavaScript desabilitado.
+Função: É um método alternativo para o GTM rastrear visualizações de página em ambientes sem JavaScript.
+O dataLayer é criado (beforeInteractive).
+A página começa a ser renderizada, e os scripts do Wistia carregam em segundo plano (async).
+A página se torna totalmente interativa.
+O script principal do GTM é executado (afterInteractive), pronto para receber os eventos que você envia a partir dos cliques nos botões.
+
+
