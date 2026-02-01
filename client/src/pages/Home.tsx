@@ -35,36 +35,39 @@ export default function Home() {
     <div className="min-h-screen bg-white font-sans text-gray-900 selection:bg-primary/20 selection:text-primary">
       
       {/* 1. HERO / VSL SECTION */}
-      <section className="relative pt-8 pb-16 md:pt-16 md:pb-24 lg:pt-24 px-4 overflow-hidden">
-        <div className="max-w-4xl mx-auto text-center space-y-8">
-          
-          <div className="space-y-4 animate-in fade-in slide-in-from-bottom-4 duration-700">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-bold tracking-wide uppercase mb-2">
-              <Star className="w-4 h-4 fill-current" /> New Version 2.0
-            </div>
-            <h1 className="text-4xl md:text-5xl lg:text-7xl font-display font-extrabold tracking-tight leading-[1.1] text-balance">
-              Build <span className="text-primary underline decoration-4 underline-offset-4 decoration-primary/30">Unbreakable</span> Discipline
-            </h1>
-            <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto text-balance">
-              The all-in-one system designed to help you monitor, track, and master your daily habits.
-            </p>
-          </div>
-
-          {/* WISTIA EMBED */}
-          <div className="relative w-full aspect-video rounded-2xl overflow-hidden shadow-2xl ring-1 ring-black/10 bg-black max-w-3xl mx-auto my-8 md:my-12">
-            <div className="wistia_responsive_padding" style={{padding:'56.25% 0 0 0', position:'relative'}}>
-              <div className="wistia_responsive_wrapper" style={{height:'100%', left:0, position:'absolute', top:0, width:'100%'}}>
-                <div className="wistia_embed wistia_async_b2artvvu6f videoFoam=true" style={{height:'100%', position:'relative', width:'100%'}}>
-                  <div className="wistia_swatch" style={{height:'100%', left:0, opacity:0, overflow:'hidden', position:'absolute', top:0, transition:'opacity 200ms', width:'100%'}}>
-                    <img src="https://fast.wistia.com/embed/medias/b2artvvu6f/swatch" style={{filter:'blur(5px)', height:'100%', objectFit:'contain', width:'100%'}} alt="" aria-hidden="true" onLoad={(e) => (e.target as HTMLElement).parentElement!.style.opacity = '1'} />
+      <section className="relative py-12 px-4 bg-[#0a0a0a]">
+        <div className="max-w-[450px] mx-auto">
+          {/* DARK THEMED CONTAINER */}
+          <div className="bg-[#111] rounded-[20px] p-4 md:p-6 shadow-2xl border border-white/5 space-y-6">
+            
+            {/* VSL VIDEO (PORTRAIT) */}
+            <div className="relative w-full aspect-[9/16] rounded-xl overflow-hidden bg-black ring-1 ring-white/10">
+              <div className="wistia_responsive_padding" style={{padding:'177.78% 0 0 0', position:'relative'}}>
+                <div className="wistia_responsive_wrapper" style={{height:'100%', left:0, position:'absolute', top:0, width:'100%'}}>
+                  <div className="wistia_embed wistia_async_b2artvvu6f videoFoam=true" style={{height:'100%', position:'relative', width:'100%'}}>
+                    <div className="wistia_swatch" style={{height:'100%', left:0, opacity:0, overflow:'hidden', position:'absolute', top:0, transition:'opacity 200ms', width:'100%'}}>
+                      <img src="https://fast.wistia.com/embed/medias/b2artvvu6f/swatch" style={{filter:'blur(5px)', height:'100%', objectFit:'contain', width:'100%'}} alt="" aria-hidden="true" onLoad={(e) => (e.target as HTMLElement).parentElement!.style.opacity = '1'} />
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
 
-          <div className="pt-4">
-            <CheckoutButton className="w-full md:w-auto min-w-[300px]" />
+            {/* TEXT & CTA */}
+            <div className="text-center space-y-6 pb-2">
+              <p className="text-white font-medium text-lg px-4 leading-tight">
+                Ready to transform your habits?<br/>Click Daily Flow!
+              </p>
+              
+              <div className="px-2">
+                <CheckoutButton 
+                  className="w-full bg-white text-black hover:bg-white/90 rounded-xl h-14 text-lg font-bold shadow-xl transition-all active:scale-[0.98]" 
+                  showGuarantee={false}
+                >
+                  GET DAILY FLOW NOW
+                </CheckoutButton>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -258,26 +261,44 @@ export default function Home() {
           {/* Simple Masonry Layout using Columns */}
           <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6 max-w-7xl mx-auto">
             {[
-              "https://i.imgur.com/g0CNb2K.jpeg",
-              "https://i.imgur.com/lljtVDi.jpeg",
-              "https://i.imgur.com/N75NYfx.jpeg",
-              "https://i.imgur.com/L02yoXd.jpeg",
-              "https://i.imgur.com/LzqklM5.jpeg",
-              "https://i.imgur.com/c1O2GCp.jpeg",
-              "https://i.imgur.com/ocMGX2w.jpeg",
-              "https://i.imgur.com/tw47ESl.jpeg",
-              "https://i.imgur.com/bkairnX.jpeg",
-              "https://i.imgur.com/J7FzXVu.jpeg",
-              "https://i.imgur.com/ie1tOyP.jpeg"
-            ].map((imgUrl, i) => (
-              <div key={i} className="break-inside-avoid bg-white rounded-xl overflow-hidden shadow-sm border border-border/50 group">
-                <div className="relative">
-                  <img src={imgUrl} alt="User review" className="w-full h-auto" loading="lazy" />
-                  <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/60 to-transparent">
+              { name: "Jake A.", stars: 5, date: "12/01/2026", img: "https://i.imgur.com/g0CNb2K.jpeg", text: "I’ve tried so many ways to build better habits, but nothing stuck like this tracker. It’s simple, clean, and actually makes me want to check in every day." },
+              { name: "Brian K.", stars: 4, date: "15/01/2026", img: "https://i.imgur.com/lljtVDi.jpeg", text: "Great structure inside. It keeps me on track without feeling like a chore." },
+              { name: "Maria L.", stars: 5, date: "18/01/2026", img: "https://i.imgur.com/N75NYfx.jpeg", text: "Finally, a habit tracker that adapts to my goals. Super flexible and easy to use on my phone." },
+              { name: "David H.", stars: 5, date: "22/01/2026", img: "https://i.imgur.com/L02yoXd.jpeg", text: "Worth every penny. The level of detail in the stats is incredible." },
+              { name: "Benjamin M.", stars: 5, date: "25/01/2026", img: "https://i.imgur.com/LzqklM5.jpeg", text: "Great daily overview. This template helps me avoid excuses. I know exactly what to focus on." },
+              { name: "Ashley P.", stars: 5, date: "28/01/2026", img: "https://i.imgur.com/c1O2GCp.jpeg", text: "Keeps me accountable. It helped me reset my routine and stay committed to it." },
+              { name: "Alex T.", stars: 4, date: "01/02/2026", img: "https://i.imgur.com/ocMGX2w.jpeg", text: "I was skeptical about a spreadsheet, but this is brilliant. The charts are so clear." },
+              { name: "Emily R.", stars: 5, date: "05/01/2026", img: "https://i.imgur.com/tw47ESl.jpeg", text: "This is more than a tracker, it’s a complete system for discipline. Highly recommend!" },
+              { name: "Chris G.", stars: 5, date: "10/01/2026", img: "https://i.imgur.com/bkairnX.jpeg", text: "The visual progress is a game-changer for motivation. Love it!" },
+              { name: "Sarah V.", stars: 4, date: "20/01/2026", img: "https://i.imgur.com/J7FzXVu.jpeg", text: "Really well-organized. It has helped me stay on top of my weekly targets." },
+              { name: "Tom F.", stars: 5, date: "30/01/2026", img: "https://i.imgur.com/ie1tOyP.jpeg", text: "Simple, effective, and visually appealing. Exactly what I was looking for." }
+            ].map((review, i) => (
+              <div key={i} className="break-inside-avoid bg-white rounded-xl overflow-hidden shadow-sm border border-border/50 group p-4 space-y-4">
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                       <img src="https://i.imgur.com/rzXkCH7.png" alt="Verified" className="h-5 w-auto" />
-                       <span className="text-white text-xs font-medium">Verified Purchase</span>
+                      <span className="font-bold text-sm">{review.name}</span>
+                      <img src="https://i.imgur.com/rzXkCH7.png" alt="Verified" className="h-4 w-auto" />
                     </div>
+                    <span className="text-[10px] text-muted-foreground">{review.date}</span>
+                  </div>
+                  <div className="flex gap-0.5">
+                    {Array.from({ length: 5 }).map((_, idx) => (
+                      <Star 
+                        key={idx} 
+                        className={`w-3 h-3 ${idx < review.stars ? 'fill-amber-400 text-amber-400' : 'text-gray-200'}`} 
+                      />
+                    ))}
+                  </div>
+                  <p className="text-xs leading-relaxed text-gray-600 font-sans">
+                    {review.text}
+                  </p>
+                </div>
+                <div className="relative rounded-lg overflow-hidden border border-border/30">
+                  <img src={review.img} alt="User review" className="w-full h-auto" loading="lazy" />
+                  <div className="absolute bottom-2 left-2 flex items-center gap-1.5 bg-black/60 backdrop-blur-sm px-2 py-1 rounded-full">
+                    <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
+                    <span className="text-white text-[8px] font-bold uppercase tracking-wider">Verified Result</span>
                   </div>
                 </div>
               </div>
